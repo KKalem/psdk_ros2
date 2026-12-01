@@ -33,29 +33,13 @@ find_package(psdk_interfaces REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(nlohmann_json REQUIRED)
 
-# FetchContent module
-include(FetchContent)
 
 if(NOT DEFINED ENV{DJI_PSDK_PATH} OR "$ENV{DJI_PSDK_PATH}" STREQUAL "")
   message(FATAL_ERROR "DJI_PSDK_PATH environment variable is not set.")
 endif()
 
-# Declare the content to fetch
-FetchContent_Declare(
-  Payload_SDK
-#  GIT_REPOSITORY git@github.com:dji-sdk/Payload-SDK.git
-#  GIT_TAG release/v3.9.2
-  SOURCE_DIR "$ENV{DJI_PSDK_PATH}"
-)
-
-FetchContent_GetProperties(Payload_SDK)
-if(NOT Payload_SDK_POPULATED)
-  FetchContent_Populate(Payload_SDK)
-  message(STATUS "Payload_SDK_SOURCE_DIR: ${payload_sdk_SOURCE_DIR}")
-endif()
-
 # Set the path to the fetched content
-set(PSDK_PATH ${payload_sdk_SOURCE_DIR})
+set(PSDK_PATH "$ENV{DJI_PSDK_PATH}")
 
 message(STATUS "PSDK_PATH: ${PSDK_PATH}")
 
